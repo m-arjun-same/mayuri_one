@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayuri Foot Fashions — Footwear, Kukatpally, Hyderabad</title>
+<meta name="description" content="Mayuri Foot Fashions, Kukatpally, Hyderabad. Footwear since 1996. Industrial, safety, nurse, women, men and kids footwear. In store, call for price.">
+<style>
+:root{--ground:#F5F5F5;--ink:#2b2b2b;--ink2:#4C4C4C;--btn:#352F3F;--green:#00A651;--red:#D32F2F;--line:#d8d8d8;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--script:"Snell Roundhand","Segoe Script","Bradley Hand",cursive;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:var(--sans);cursor:pointer}
+.wrap{max-width:1440px;margin:0 auto;padding:0 32px}
+h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Loader */
+#loader{position:fixed;inset:0;background:#111;color:#fff;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s}
+#loader.done{opacity:0;pointer-events:none}
+#loader .globe{font-size:64px;line-height:1}
+#loader .script{font-family:var(--script);font-size:44px;font-weight:400}
+#loader .pct{font-size:14px;letter-spacing:.2em}
+#loader .bar{width:220px;height:1px;background:#444}
+#loader .bar i{display:block;height:100%;background:#fff;width:0%}
+/* Header */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:transparent}
+header .bar{display:flex;justify-content:space-between;align-items:center;padding:18px 32px}
+header.scrolled{border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mark{width:42px;height:42px;border:2px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:22px}
+.logo .name{font-weight:700;letter-spacing:.14em;font-size:15px;line-height:1.1}
+.logo .name small{display:block;font-weight:400;letter-spacing:.3em;font-size:9px;color:var(--ink2)}
+.logo .flag{display:flex;height:4px;width:90px}
+.logo .flag i{flex:1}.logo .flag i:nth-child(1){background:var(--green)}.logo .flag i:nth-child(2){background:#fff;border-top:1px solid #ddd;border-bottom:1px solid #ddd}.logo .flag i:nth-child(3){background:var(--red)}
+.hbtns{display:flex;gap:10px}
+.hbtn{width:46px;height:46px;border:0;border-radius:10px;background:var(--btn);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
+.hbtn:hover{background:#000}
+/* Menu overlay */
+#menu{position:fixed;inset:0;background:rgba(20,20,20,.96);color:#F5F5F5;z-index:150;display:none}
+#menu.open{display:flex}
+#menu .inner{margin:auto;width:min(1200px,92%);display:flex;gap:60px;flex-wrap:wrap;justify-content:space-between}
+#menu nav a{display:block;font-size:52px;line-height:1.15;padding:6px 0}
+#menu nav a:hover{color:var(--green)}
+#menu .m-info{font-size:16px;line-height:1.8;max-width:340px}
+#menu .m-info b{color:var(--green)}
+#menu .close{position:absolute;top:22px;right:32px;background:var(--btn);color:#fff;border:0;border-radius:10px;width:46px;height:46px;font-size:22px}
+/* Hero */
+.hero{min-height:100svh;padding:120px 0 60px;position:relative;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:end;min-height:78svh}
+.atelier{font-size:28px;line-height:1.35;max-width:560px}
+.atelier .tag{font-size:16px;letter-spacing:.1em;display:block;margin-bottom:14px}
+.atelier .tag b{color:var(--green)}
+.wing{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;height:68svh;transform:skewX(-4deg)}
+.wing .col{display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.wing .col:nth-child(odd){padding-top:34px}
+.wing .col:nth-child(even){padding-bottom:34px}
+.wing img{width:100%;height:100%;object-fit:cover;flex:1;min-height:0;border-radius:4px}
+.wing .col span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);transform:skewX(4deg)}
+.hero .scroll-hint{margin-top:34px;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink2)}
+/* Marquee */
+.marquee{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;font-size:clamp(28px,4vw,58px)}
+.marquee.green{background:var(--green);color:#fff;border:0}
+.marquee .track{display:inline-block;animation:mq 22s linear infinite}
+.marquee.green .track{animation-duration:16s}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee .script{font-family:var(--script);font-weight:400}
+.sec-head{display:flex;align-items:baseline;gap:18px;padding:56px 0 20px;flex-wrap:wrap}
+.sec-head .script{font-family:var(--script);font-size:clamp(48px,7vw,96px);line-height:1}
+.sec-head .num{font-size:18px}
+/* Works rows */
+.work{border-top:1px solid var(--line);position:relative}
+.work:last-child{border-bottom:1px solid var(--line)}
+.work button.row{all:unset;display:grid;grid-template-columns:1fr auto auto auto;gap:18px;align-items:center;width:100%;padding:26px 8px;cursor:pointer}
+.work button.row:hover{background:#ececec}
+.work .t{font-size:clamp(34px,4.5vw,64px);line-height:1;font-weight:500}
+.work .t small{font-size:.45em;color:var(--ink2)}
+.work .meta{font-size:14px;color:var(--ink2);white-space:nowrap}
+.work .thumb{width:84px;height:60px;object-fit:cover;border-radius:4px}
+.work .arr{font-size:30px}
+.work .preview{position:absolute;right:220px;top:50%;transform:translateY(-50%) rotate(-3deg);width:260px;display:none;z-index:5;box-shadow:0 18px 40px rgba(0,0,0,.25);border-radius:6px;overflow:hidden}
+.work .preview img{width:100%;height:180px;object-fit:cover}
+.work .preview figcaption{background:#fff;padding:8px 10px;font-size:12px}
+.work:hover .preview{display:block}
+/* Reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+/* Trusted */
+.trusted p.lead{font-size:clamp(20px,2.4vw,30px);line-height:1.4;max-width:760px;margin:10px 0 28px}
+.tgrid{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.tcell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px;text-align:center}
+.tcell img{width:100%;height:110px;object-fit:cover;border-radius:4px}
+.tcell span{display:block;margin-top:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.mapband{margin:28px 0 10px;border:1px solid var(--line);padding:28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:clamp(16px,2vw,24px)}
+.mapband b{color:var(--green)}
+/* Disciplines */
+.disc{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:44px 0;border-top:1px solid var(--line)}
+.disc .big{font-family:var(--script);font-size:clamp(90px,12vw,170px);line-height:.9;color:var(--ink2)}
+.disc h3{font-size:clamp(28px,3.4vw,44px);font-weight:500}
+.disc h3 .dot{color:var(--green)}
+.svc{display:grid;grid-template-columns:220px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+.svc b{font-weight:600}
+.svc span{color:var(--ink2)}
+.pill{display:inline-block;background:var(--btn);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:13px;letter-spacing:.12em;margin:16px 0}
+.pill:hover{background:#000}
+.about-btn{all:unset;display:block;width:100%;padding:12px 0;cursor:pointer;font-size:16px;border-top:1px solid var(--line)}
+.about-panel{display:none;padding:0 0 16px;font-size:17px;line-height:1.6;color:var(--ink2);max-width:720px}
+.about-panel.open{display:block}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:14px 0;scrollbar-width:none;cursor:grab}
+.strip::-webkit-scrollbar{display:none}
+.strip img{width:300px;height:200px;object-fit:cover;border-radius:6px;flex:0 0 auto}
+.strip .drag{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px;align-self:center}
+/* Quote */
+.quote{padding:90px 0 40px;text-align:center}
+.quote .q{font-size:clamp(40px,8vw,120px);line-height:1.05;font-weight:500}
+.quote .q em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:.55em;vertical-align:middle}
+.quote .q span{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity .5s,transform .5s cubic-bezier(.22,1,.36,1)}
+.quote.in .q span{opacity:1;transform:none}
+.reel{position:relative;margin:40px 0 0}
+.reel img{width:100%;height:62vh;object-fit:cover;border-radius:8px}
+.reel button{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--btn);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-size:14px;letter-spacing:.1em}
+/* Contact / BUILD */
+.contact{padding:70px 0 0}
+.contact h2{font-size:clamp(30px,4vw,54px);font-weight:500}
+.build{font-size:clamp(120px,26vw,380px);line-height:.9;font-weight:700;letter-spacing:-.02em;display:flex;overflow:hidden;white-space:nowrap;margin:20px 0}
+.build span{display:inline-block;will-change:transform}
+.showcase{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0}
+.showcase figure:nth-child(even){transform:translateY(26px)}
+.showcase img{width:100%;height:240px;object-fit:cover;border-radius:6px;cursor:pointer}
+.showcase figcaption{font-size:12px;margin-top:6px;color:var(--ink2)}
+/* Footer */
+footer{border-top:1px solid var(--line);margin-top:60px;overflow:hidden}
+.foot-word{font-family:var(--serif);font-size:clamp(90px,17vw,220px);line-height:.85;white-space:nowrap;transform:translateX(0)}
+.foot-word .script{font-family:var(--script);font-size:.4em;display:block}
+.foot-rule{display:flex;height:5px;margin:10px 0 30px}
+.foot-rule i{flex:1}.foot-rule i:nth-child(1){background:var(--green)}.foot-rule i:nth-child(2){background:#fff}.foot-rule i:nth-child(3){background:var(--red)}
+.foot-cols{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding-bottom:30px}
+.foot-cols h4{font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;color:var(--ink2)}
+.foot-cols a,.foot-cols p{display:block;line-height:2;font-size:16px}
+.foot-cols a:hover{color:var(--green)}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color:var(--ink2)}
+/* Modal / lightbox / toast */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:180;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal .card{background:var(--ground);max-width:760px;width:100%;border-radius:10px;overflow:hidden}
+.modal .card img{width:100%;height:420px;object-fit:cover}
+.modal .card .body{padding:20px}
+.modal .card h3{font-size:28px;margin-bottom:8px}
+.modal .card p{color:var(--ink2);line-height:1.6;margin-bottom:16px}
+.modal .x{position:absolute;top:16px;right:20px;background:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:20px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:190;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px;color:#fff}
+.lb.open{display:flex}
+.lb img{max-width:min(900px,92vw);max-height:72vh;object-fit:contain}
+.lb .cap{font-size:15px}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);background:#fff;color:#111;border:0;border-radius:50%;width:48px;height:48px;font-size:22px}
+.lb .prev{left:16px}.lb .next{right:16px}
+.lb .x{position:absolute;top:16px;right:20px;background:#fff;color:#111;border:0;border-radius:50%;width:44px;height:44px;font-size:20px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--btn);color:#fff;padding:14px 20px;border-radius:999px;z-index:210;transition:transform .35s;font-size:15px}
+#toast.show{transform:translate(-50%,0)}
+#toast button{background:none;border:0;color:#fff;font-size:16px;margin-left:10px}
+.call-btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:999px;padding:14px 24px;font-size:15px}
+@media(max-width:900px){
+.hero .grid{grid-template-columns:1fr}
+.wing{height:52svh}
+.tgrid{grid-template-columns:repeat(2,1fr)}
+.disc{grid-template-columns:1fr}
+.svc{grid-template-columns:1fr}
+.showcase{grid-template-columns:repeat(2,1fr)}
+.work button.row{grid-template-columns:1fr auto}
+.work .meta,.work .thumb{display:none}
+.work .preview{display:none!important}
+.foot-cols{grid-template-columns:1fr}
+.atelier{font-size:22px}
+}
+</style>
+</head>
+<body>
+<h1 class="sr">Mayuri Foot Fashions — Footwear, Kukatpally, Hyderabad, since 1996</h1>
+
+<div id="loader" aria-hidden="true"><div class="globe">◍</div><div class="script">Loading</div><div class="script">Mayuri Foot Fashions</div><div class="bar"><i id="loadbar"></i></div><div class="pct"><span id="loadpct">0</span>%</div></div>
+
+<header id="hdr"><div class="bar">
+<a class="logo" href="#top"><span class="mark">M</span><span class="name">MAYURI FOOT FASHIONS<small>A UNIT OF FOOTWEAR MANUFACTURING</small><span class="flag"><i></i><i></i><i></i></span></span></a>
+<div class="hbtns">
+<a class="hbtn" href="tel:+919849000453" aria-label="Call Mayuri Foot Fashions">☎</a>
+<button class="hbtn" id="menuBtn" aria-label="Open navigation menu">☰</button>
+</div></div></header>
+
+<div id="menu" role="dialog" aria-label="Navigation menu">
+<button class="close" id="menuClose" aria-label="Close menu">✕</button>
+<div class="inner">
+<nav>
+<a href="#top">Home</a>
+<a href="#collections">Collections</a>
+<a href="#categories">Categories</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="m-info">
+<p><b>Visit the store</b><br>12-6-11/1, near Metro Pillar 824, main road, beside Kukatpally Police Station, Vivek Nagar, Kukatpally, Hyderabad, Telangana 500072</p>
+<p style="margin-top:14px">Mon–Sun, 10:30 AM–9:30 PM<br>Phone: <a href="tel:+919849000453">98490 00453</a><br>Email: <a href="mailto:pvrchowdary453@gmail.com">pvrchowdary453@gmail.com</a></p>
+<p style="margin-top:14px">Est. 1996 — 30 years. One branch only.</p>
+</div></div></div>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero"><div class="wrap"><div class="grid">
+<p class="atelier rv"><span class="tag">(Atelier) <b>·</b> Kukatpally, Hyderabad</span>A footwear house based in<br>Hyderabad, serving India.<br>We shape footwear where<br>strength, comfort, and craft<br>are felt, not explained.</p>
+<div class="wing" aria-label="Mayuri footwear collage">
+<div class="col"><img src="assets/img/industrial_shoes.jpg" alt="Industrial shoes"><img src="assets/img/work_boots.jpg" alt="Work boots"><img src="assets/img/safety_shoe.jpg" alt="Safety shoes"></div>
+<div class="col"><img src="assets/img/nurse_shoe.jpg" alt="Nurse shoes"><img src="assets/img/women_footwear.jpg" alt="Women footwear"><img src="assets/img/mens_footwear.jpg" alt="Men footwear"></div>
+<div class="col"><img src="assets/img/kids_footwear.jpg" alt="Kids footwear"><img src="assets/img/safety_footwear.jpg" alt="Safety footwear"><img src="assets/img/nurse_bellies.jpg" alt="Nurse bellies"></div>
+<div class="col"><img src="assets/img/hero-1.png" alt="Mayuri footwear"><img src="assets/img/hero-2.jpg" alt="Mayuri footwear"><img src="assets/img/hero-3.jpg" alt="Mayuri footwear"></div>
+<div class="col"><img src="assets/img/industrial_shoes_1.jpg" alt="Industrial shoes"><img src="assets/img/work_boots_1.jpg" alt="Work boots"><img src="assets/img/women_footwear_1.jpg" alt="Women footwear"></div>
+<div class="col"><img src="assets/img/gallery_2.jpg" alt="Mayuri store gallery"><img src="assets/img/gallery_3.jpg" alt="Mayuri store gallery"><span>Since 1996</span></div>
+</div></div>
+<p class="scroll-hint">Scroll ↓ — Collections (01)</p>
+</div></section>
+
+<!-- COLLECTIONS (01) -->
+<section id="collections"><div class="marquee"><span class="track"><span class="script">By Mayuri Foot Fashions — </span>By Mayuri Foot Fashions — By Mayuri Foot Fashions — By Mayuri Foot Fashions —&nbsp;</span><span class="track"><span class="script">By Mayuri Foot Fashions — </span>By Mayuri Foot Fashions — By Mayuri Foot Fashions — By Mayuri Foot Fashions —&nbsp;</span></div>
+<div class="wrap">
+<div class="sec-head rv"><span class="script">Collections</span><span class="num">(01)</span></div>
+<div id="workList">
+<article class="work rv"><button class="row" data-title="Industrial Shoes" data-img="assets/img/industrial_shoes.jpg" data-desc="Footwear for industrial work. See the range in store — sizes and styles vary. In store · Call for price."><span class="t">Industrial Shoes <small>(Factory &amp; site)</small></span><span class="meta">In store</span><img class="thumb" src="assets/img/industrial_shoes.jpg" alt=""><span class="arr">→</span></button><figure class="preview"><img src="assets/img/industrial_shoes.jpg" alt="Industrial shoes"><figcaption>Industrial Shoes — In store · Call for price</figcaption></figure></article>
+<article class="work rv"><button class="row" data-title="Work Boots" data-img="assets/img/work_boots.jpg" data-desc="Boots for work sites and long days on your feet. See the range in store. In store · Call for price."><span class="t">Work Boots <small>(Site work)</small></span><span class="meta">In store</span><img class="thumb" src="assets/img/work_boots.jpg" alt=""><span class="arr">→</span></button><figure class="preview"><img src="assets/img/work_boots.jpg" alt="Work boots"><figcaption>Work Boots — In store · Call for price</figcaption></figure></article>
+<article class="work rv"><button class="row" data-title="Safety Footwear" data-img="assets/img/safety_footwear.jpg" data-desc="Safety footwear for workplaces that need protection. See the range in store. In store · Call for price."><span class="t">Safety Footwear <small>(Protected work)</small></span><span class="meta">In store</span><img class="thumb" src="assets/img/safety_footwear.jpg" alt=""><span class="arr">→</span></button><figure class="preview"><img src="assets/img/safety_footwear.jpg" alt="Safety footwear"><figcaption>Safety Footwear — In store · Call for price</figcaption></figure></article>
+<article class="work rv"><button class="row" data-title="Nurse Shoes" data-img="assets/img/nurse_shoe.jpg" data-desc="Nurse shoes for long shifts. See the range in store. In store · Call for price."><span class="t">Nurse Shoes <small>(Hospital shifts)</small></span><span class="meta">In store</span><img class="thumb" src="assets/img/nurse_shoe.jpg" alt=""><span class="arr">→</span></button><figure class="preview"><img src="assets/img/nurse_shoe.jpg" alt="Nurse shoes"><figcaption>Nurse Shoes — In store · Call for price</figcaption></figure></article>
+<article class="work rv"><button class="row" data-title="Women" data-img="assets/img/women_footwear.jpg" data-desc="Women's footwear for everyday wear. See the range in store. In store · Call for price."><span class="t">Women <small>(Everyday)</small></span><span class="meta">In store</span><img class="thumb" src="assets/img/women_footwear.jpg" alt=""><span class="arr">→</span></button><figure class="preview"><img src="assets/img/women_footwear.jpg" alt="Women footwear"><figcaption>Women — In store · Call for price</figcaption></figure></article>
+<article class="work rv"><button class="row" data-title="Men" data-img="assets/img/mens_footwear.jpg" data-desc="Men's footwear for everyday wear. See the range in store. In store · Call for price."><span class="t">Men <small>(Everyday)</small></span><span class="meta">In store</span><img class="thumb" src="assets/img/mens_footwear.jpg" alt=""><span class="arr">→</span></button><figure class="preview"><img src="assets/img/mens_footwear.jpg" alt="Men footwear"><figcaption>Men — In store · Call for price</figcaption></figure></article>
+</div></div></section>
+
+<!-- TRUSTED BY -->
+<section><div class="wrap">
+<div class="sec-head rv"><span style="font-size:18px">+ (Trusted by)</span></div>
+<p class="lead rv">From factory floors to hospital wards, we build footwear designed to feel stronger, safer and more comfortable.</p>
+<div class="tgrid rv" id="trustedGrid"></div>
+<div class="mapband rv"><span>From <b>Kukatpally, Hyderabad</b> — one branch, serving Telangana since 1996.</span><span>Google 3.8/5 · 242 reviews &nbsp;|&nbsp; Justdial 3.9 · 363 ratings</span></div>
+</div></section>
+
+<!-- CATEGORIES (02) -->
+<section id="categories"><div class="marquee"><span class="track"><span class="script">Categories — </span>(02) Categories — (02) Categories — (02)&nbsp;</span><span class="track"><span class="script">Categories — </span>(02) Categories — (02) Categories — (02)&nbsp;</span></div>
+<div class="wrap">
+<div class="sec-head rv"><span class="script">Categories</span><span class="num">(02)</span><span style="font-size:16px;color:var(--ink2)">By Mayuri Foot Fashions</span></div>
+
+<article class="disc rv"><div class="big">1</div><div>
+<h3><span class="dot">●</span> Safety &amp; Industrial</h3>
+<div class="svc"><b>Industrial Shoes</b><span>Footwear for industrial work</span></div>
+<div class="svc"><b>Work Boots</b><span>Boots for work sites</span></div>
+<div class="svc"><b>Safety Footwear</b><span>Footwear for protected work</span></div>
+<div class="svc"><b>Safety Shoes</b><span>Shoes for safety-first workplaces</span></div>
+<div class="svc"><b>Nurse Shoes</b><span>For care workers on hard floors all day</span></div>
+<a class="pill" href="#contact">LEARN MORE</a>
+<button class="about-btn">+ (About it &amp; Examples)</button>
+<p class="about-panel">Our safety and industrial range is for people who work on their feet all day — factory floors, sites and workshops. Come to the store in Kukatpally, try them on, and choose what fits your work. In store · Call for price.</p>
+<div class="strip" data-drag><img src="assets/img/industrial_shoes_2.jpg" alt="Industrial shoes"><img src="assets/img/work_boots_2.jpg" alt="Work boots"><img src="assets/img/safety_footwear_1.jpg" alt="Safety footwear"><span class="drag">↔</span></div>
+</div></article>
+<a class="marquee green" href="#contact" style="display:block;text-decoration:none"><span class="track">LEARN MORE ABOUT SAFETY &amp; INDUSTRIAL — VISIT THE STORE — LEARN MORE ABOUT SAFETY &amp; INDUSTRIAL — VISIT THE STORE —&nbsp;</span><span class="track">LEARN MORE ABOUT SAFETY &amp; INDUSTRIAL — VISIT THE STORE — LEARN MORE ABOUT SAFETY &amp; INDUSTRIAL — VISIT THE STORE —&nbsp;</span></a>
+
+<article class="disc rv"><div class="big">2</div><div>
+<h3><span class="dot">●</span> Work &amp; Care</h3>
+<div class="svc"><b>Nurse Shoes</b><span>Shoes for long hospital shifts</span></div>
+<div class="svc"><b>Nurse Bellies</b><span>Slip-on bellies for care work</span></div>
+<div class="svc"><b>Women</b><span>Everyday footwear for women at work</span></div>
+<div class="svc"><b>Men</b><span>Everyday footwear for men at work</span></div>
+<div class="svc"><b>Kids Footwear</b><span>Footwear for children, for school and play</span></div>
+<a class="pill" href="#contact">LEARN MORE</a>
+<button class="about-btn">+ (About it &amp; Examples)</button>
+<p class="about-panel">Nurse shoes and nurse bellies are made for long shifts — easy to wear, easy to walk in, day after day. The same store also carries everyday footwear for women, men and kids. In store · Call for price.</p>
+<div class="strip" data-drag><img src="assets/img/nurse_shoe_1.jpg" alt="Nurse shoes"><img src="assets/img/nurse_bellies_1.jpg" alt="Nurse bellies"><img src="assets/img/nurse_shoe_2.jpg" alt="Nurse shoes"><span class="drag">↔</span></div>
+</div></article>
+<a class="marquee green" href="#contact" style="display:block;text-decoration:none"><span class="track">LEARN MORE ABOUT WORK &amp; CARE — VISIT THE STORE — LEARN MORE ABOUT WORK &amp; CARE — VISIT THE STORE —&nbsp;</span><span class="track">LEARN MORE ABOUT WORK &amp; CARE — VISIT THE STORE — LEARN MORE ABOUT WORK &amp; CARE — VISIT THE STORE —&nbsp;</span></a>
+
+<article class="disc rv"><div class="big">3</div><div>
+<h3><span class="dot">●</span> Women &amp; Men</h3>
+<div class="svc"><b>Women</b><span>Everyday footwear for women</span></div>
+<div class="svc"><b>Men</b><span>Everyday footwear for men</span></div>
+<div class="svc"><b>Nurse Bellies</b><span>Slip-on comfort for everyday wear</span></div>
+<div class="svc"><b>Nurse Shoes</b><span>Comfortable shoes for long days</span></div>
+<div class="svc"><b>Work Boots</b><span>Boots for heavy everyday use</span></div>
+<a class="pill" href="#contact">LEARN MORE</a>
+<button class="about-btn">+ (About it &amp; Examples)</button>
+<p class="about-panel">Everyday footwear for women and men — for work, for walking, for daily wear. One shop, one branch, thirty years of fitting Hyderabad's feet. In store · Call for price.</p>
+<div class="strip" data-drag><img src="assets/img/women_footwear_3.jpg" alt="Women footwear"><img src="assets/img/mens_footwear_3.jpg" alt="Men footwear"><img src="assets/img/women_footwear_1.jpg" alt="Women footwear"><span class="drag">↔</span></div>
+</div></article>
+<a class="marquee green" href="#contact" style="display:block;text-decoration:none"><span class="track">LEARN MORE ABOUT WOMEN &amp; MEN — VISIT THE STORE — LEARN MORE ABOUT WOMEN &amp; MEN — VISIT THE STORE —&nbsp;</span><span class="track">LEARN MORE ABOUT WOMEN &amp; MEN — VISIT THE STORE — LEARN MORE ABOUT WOMEN &amp; MEN — VISIT THE STORE —&nbsp;</span></a>
+
+<article class="disc rv"><div class="big">4</div><div>
+<h3><span class="dot">●</span> Kids &amp; Everyday</h3>
+<div class="svc"><b>Kids Footwear</b><span>Footwear for children</span></div>
+<div class="svc"><b>Women</b><span>Everyday footwear for women</span></div>
+<div class="svc"><b>Men</b><span>Everyday footwear for men</span></div>
+<div class="svc"><b>Industrial Shoes</b><span>Sturdy footwear for everyday work</span></div>
+<div class="svc"><b>Safety Footwear</b><span>Sturdy footwear for protected work</span></div>
+<a class="pill" href="#contact">LEARN MORE</a>
+<button class="about-btn">+ (About it &amp; Examples)</button>
+<p class="about-panel">Kids footwear for school and play, and everyday footwear for the whole family — all under one roof in Kukatpally. Open seven days a week, 10:30 AM to 9:30 PM. In store · Call for price.</p>
+<div class="strip" data-drag><img src="assets/img/kids_footwear_1.jpg" alt="Kids footwear"><img src="assets/img/kids_footwear_3.jpg" alt="Kids footwear"><img src="assets/img/look.jpg" alt="Mayuri footwear"><span class="drag">↔</span></div>
+</div></article>
+<a class="marquee green" href="#contact" style="display:block;text-decoration:none"><span class="track">LEARN MORE ABOUT KIDS &amp; EVERYDAY — VISIT THE STORE — LEARN MORE ABOUT KIDS &amp; EVERYDAY — VISIT THE STORE —&nbsp;</span><span class="track">LEARN MORE ABOUT KIDS &amp; EVERYDAY — VISIT THE STORE — LEARN MORE ABOUT KIDS &amp; EVERYDAY — VISIT THE STORE —&nbsp;</span></a>
+</div></section>
+
+<!-- QUOTE -->
+<section class="quote" id="quote"><div class="wrap">
+<p class="q" id="quoteText">THE IDEA IS NOT <em>to sell shoes</em><br>it is <em></em>TO MAKE FOOTWEAR<br><em>that will</em> LAST</p>
+<div class="reel rv"><img src="assets/img/insp-1.jpg" alt="Mayuri footwear gallery"><button id="galleryBtn">View gallery ↓</button></div>
+</div></section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact"><div class="wrap">
+<h2 class="rv">Contact / 2026</h2>
+<div class="build" id="buildWord" aria-label="MAYURI"><span>M</span><span>A</span><span>Y</span><span>U</span><span>R</span><span>I</span></div>
+<p style="font-size:18px">Visit / 2026</p>
+<p class="lead rv" style="font-size:clamp(20px,2.4vw,30px);line-height:1.4;max-width:760px;margin:14px 0">We help Hyderabad walk further by crafting footwear that lets every step feel strong, safe, and comfortable.</p>
+<div class="showcase" id="showcase"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="foot-word">MAYURI<span class="script">Foot Fashions</span></div>
+<div class="foot-rule"><i></i><i></i><i></i></div>
+<div class="foot-cols">
+<div><h4>Menu</h4><a href="#top">Home</a><a href="#collections">Collections</a><a href="#categories">Categories</a><a href="#contact">Contact Us</a></div>
+<div><h4>Contact</h4>
+<p>12-6-11/1, near Metro Pillar 824, main road, beside Kukatpally Police Station, Vivek Nagar, Kukatpally, Hyderabad, Telangana 500072</p>
+<p>Mon–Sun, 10:30 AM–9:30 PM</p>
+<p><a href="tel:+919849000453">98490 00453</a> · <a href="mailto:pvrchowdary453@gmail.com">pvrchowdary453@gmail.com</a></p>
+<p>Google 3.8/5 · 242 reviews &nbsp;|&nbsp; Justdial 3.9 · 363 ratings</p>
+<p>Est. 1996 — 30 years. One branch only.</p>
+</div></div>
+<div class="foot-bottom"><span>©2026 Mayuri Foot Fashions</span><span><a href="https://mayurifootware.com">mayurifootware.com</a></span><button class="pill" id="topBtn" style="margin:0">Back to top ↑</button></div>
+</div></footer>
+
+<!-- Quick-view modal -->
+<div class="modal" id="qv" role="dialog" aria-label="Quick view"><button class="x" id="qvClose" aria-label="Close">✕</button><div class="card"><img id="qvImg" src="" alt=""><div class="body"><h3 id="qvTitle"></h3><p id="qvDesc"></p><p><b>In store · Call for price</b></p><a class="call-btn" href="tel:+919849000453" id="qvCall">Call 98490 00453</a></div></div></div>
+<!-- Lightbox -->
+<div class="lb" id="lb"><button class="x" id="lbClose" aria-label="Close">✕</button><button class="nav prev" id="lbPrev" aria-label="Previous">←</button><img id="lbImg" src="" alt=""><p class="cap" id="lbCap"></p><button class="nav next" id="lbNext" aria-label="Next">→</button></div>
+<!-- Toast -->
+<div id="toast" role="status"><span id="toastMsg"></span><button id="toastX" aria-label="Dismiss">✕</button></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+/* Loader */
+var pct=0, lp=$("#loadpct"), lb=$("#loadbar"), loader=$("#loader");
+var iv=setInterval(function(){pct+=Math.floor(Math.random()*14)+6; if(pct>=100){pct=100;clearInterval(iv);setTimeout(function(){loader.classList.add("done")},250);} lp.textContent=pct; lb.style.width=pct+"%";},110);
+/* Header rule on scroll */
+var hdr=$("#hdr");
+window.addEventListener("scroll",function(){hdr.classList.toggle("scrolled",window.scrollY>10); sliceBuild();},{passive:true});
+/* Menu */
+var menu=$("#menu");
+$("#menuBtn").addEventListener("click",function(){menu.classList.add("open")});
+$("#menuClose").addEventListener("click",function(){menu.classList.remove("open")});
+$$("#menu a").forEach(function(a){a.addEventListener("click",function(){menu.classList.remove("open")})});
+/* Reveal on scroll — falls back to instant if IntersectionObserver is unavailable */
+var io;
+if("IntersectionObserver" in window){
+  io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in"); io.unobserve(e.target)}})},{threshold:.12});
+} else { io={observe:function(el){el.classList.add("in")}, unobserve:function(){}}; }
+$$(".rv").forEach(function(el){io.observe(el)});
+/* Quote letter split — rebuild from plain phrases, italic phrases in serif */
+var qt=$("#quoteText");
+(function(){
+  var caps=["THE IDEA IS NOT","to sell shoes","it is","TO MAKE FOOTWEAR","that will","LAST"];
+  qt.innerHTML="";
+  caps.forEach(function(part,pi){
+    var italic=(pi===1||pi===2||pi===4);
+    part.split("").forEach(function(ch,i){
+      var s=document.createElement("span");
+      s.textContent=ch===" "?"\u00a0":ch;
+      s.style.transitionDelay=((pi*8)+i)*18+"ms";
+      if(italic){var em=document.createElement("em"); em.appendChild(s); qt.appendChild(em);} else {qt.appendChild(s);}
+    });
+    if(pi===0||pi===2) qt.appendChild(document.createElement("br"));
+    else if(pi<5) qt.appendChild(document.createTextNode(" "));
+  });
+})();
+if("IntersectionObserver" in window){
+  var qio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$("#quote").classList.add("in"); qio.disconnect()}})},{threshold:.3});
+  qio.observe(qt);
+} else { $("#quote").classList.add("in"); }
+/* Trusted grid — 20 real product photos, no invented logos */
+var trusted=[
+["industrial_shoes_3.jpg","Industrial Shoes"],["work_boots_3.jpg","Work Boots"],["safety_footwear_2.jpg","Safety Footwear"],["safety_shoe_1.jpg","Safety Shoes"],["nurse_shoe_1.jpg","Nurse Shoes"],
+["nurse_bellies_2.jpg","Nurse Bellies"],["women_footwear.jpg","Women"],["mens_footwear_1.jpg","Men"],["kids_footwear_1.jpg","Kids Footwear"],["industrial_shoes_2.jpg","Industrial Shoes"],
+["work_boots_1.jpg","Work Boots"],["safety_footwear_3.jpg","Safety Footwear"],["safety_shoe_2.jpg","Safety Shoes"],["nurse_bellies_3.jpg","Nurse Bellies"],["women_footwear_3.jpg","Women"],
+["mens_footwear_3.jpg","Men"],["kids_footwear_3.jpg","Kids Footwear"],["gallery_4.jpg","In store"],["gallery_6.jpg","In store"],["gallery_7.jpg","In store"]];
+$("#trustedGrid").innerHTML=trusted.map(function(t){return '<div class="tcell"><img src="assets/img/'+t[0]+'" alt="'+t[1]+'" loading="lazy"><span>'+t[1]+'</span></div>'}).join("");
+/* Showcase 1–8 */
+var show=[
+["gallery_2.jpg","Showcase 1 — Mayuri store"],["gallery_3.jpg","Showcase 2 — Mayuri store"],["gallery_4.jpg","Showcase 3 — Mayuri store"],["gallery_6.jpg","Showcase 4 — Mayuri store"],
+["gallery_7.jpg","Showcase 5 — Mayuri store"],["gallery_8.jpg","Showcase 6 — Mayuri store"],["insp-2.jpg","Showcase 7 — Mayuri footwear"],["insp-3.jpg","Showcase 8 — Mayuri footwear"]];
+$("#showcase").innerHTML=show.map(function(s,i){return '<figure class="rv"><img src="assets/img/'+s[0]+'" alt="'+s[1]+'" data-lb="'+i+'" loading="lazy"><figcaption>'+s[1]+'</figcaption></figure>'}).join("");
+$$("#showcase .rv").forEach(function(el){io.observe(el)});
+/* Quick view */
+var qv=$("#qv");
+$$("#workList .row").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    $("#qvImg").src=btn.getAttribute("data-img"); $("#qvImg").alt=btn.getAttribute("data-title");
+    $("#qvTitle").textContent=btn.getAttribute("data-title"); $("#qvDesc").textContent=btn.getAttribute("data-desc");
+    qv.classList.add("open");
+  });
+});
+$("#qvClose").addEventListener("click",function(){qv.classList.remove("open")});
+qv.addEventListener("click",function(e){if(e.target===qv)qv.classList.remove("open")});
+/* Lightbox */
+var lbx=$("#lb"), cur=0;
+function openLb(i){cur=i; $("#lbImg").src="assets/img/"+show[i][0]; $("#lbImg").alt=show[i][1]; $("#lbCap").textContent=show[i][1]+" — "+(i+1)+" / "+show.length; lbx.classList.add("open");}
+function stepLb(d){openLb((cur+d+show.length)%show.length);}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-lb]"); if(t) openLb(+t.getAttribute("data-lb"));});
+$("#lbClose").addEventListener("click",function(){lbx.classList.remove("open")});
+$("#lbPrev").addEventListener("click",function(){stepLb(-1)});
+$("#lbNext").addEventListener("click",function(){stepLb(1)});
+lbx.addEventListener("click",function(e){if(e.target===lbx)lbx.classList.remove("open")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){lbx.classList.remove("open"); qv.classList.remove("open"); menu.classList.remove("open");} if(lbx.classList.contains("open")){if(e.key==="ArrowRight")stepLb(1); if(e.key==="ArrowLeft")stepLb(-1);}});
+/* About expand */
+$$(".about-btn").forEach(function(b){
+  b.addEventListener("click",function(){
+    var p=b.nextElementSibling; var open=p.classList.toggle("open");
+    b.textContent=open?"− (About it & Examples)":"+ (About it & Examples)";
+  });
+});
+/* Draggable strips */
+$$("[data-drag]").forEach(function(st){
+  var down=false,startX=0,startL=0;
+  st.addEventListener("pointerdown",function(e){down=true;startX=e.clientX;startL=st.scrollLeft;st.setPointerCapture(e.pointerId)});
+  st.addEventListener("pointermove",function(e){if(down)st.scrollLeft=startL-(e.clientX-startX)});
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){st.addEventListener(ev,function(){down=false})});
+});
+/* MAYURI slice on scroll */
+var buildSpans=$$("#buildWord span");
+function sliceBuild(){
+  var r=$("#buildWord").getBoundingClientRect();
+  var vh=window.innerHeight||800;
+  var p=Math.max(0,Math.min(1,1-(r.top+ r.height*0.5)/vh));
+  buildSpans.forEach(function(s,i){s.style.transform="translateY("+((i%2?1:-1)*p*26)+"px) skewX("+((i%2?-1:1)*p*4)+"deg)";});
+}
+sliceBuild();
+/* Gallery button */
+$("#galleryBtn").addEventListener("click",function(){document.getElementById("contact").scrollIntoView({behavior:"smooth"});});
+/* Back to top */
+$("#topBtn").addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+/* Toast */
+var toast=$("#toast"), toastTimer=null;
+function showToast(msg){
+  $("#toastMsg").textContent=msg; toast.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){toast.classList.remove("show")},2500);
+}
+$("#toastX").addEventListener("click",function(){clearTimeout(toastTimer); toast.classList.remove("show")});
+document.addEventListener("click",function(e){if(e.target.closest && e.target.closest('a[href^="tel:"], #qvCall, #toast')) return; if(toast.classList.contains("show")) toast.classList.remove("show")});
+$("#qvCall").addEventListener("click",function(){showToast("Calling 98490 00453 — Mayuri Foot Fashions")});
+document.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.addEventListener("click",function(){showToast("Calling 98490 00453 — Mayuri Foot Fashions")})});
+})();
+</script>
+</body>
+</html>
