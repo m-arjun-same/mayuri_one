@@ -218,7 +218,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;overflow:hidden}
 .call-btn:hover{background:#008f46;transform:translateY(-2px)}
 
 /* ---- Dish Orbit Carousel: visible ring of white-outlined sticker cut-outs
-   on the pale mint ground (idea re-implemented in own vanilla JS). All 20
+   on the pale mint ground (idea re-implemented in own vanilla JS). All 8
    items are transparent PNG stickers of the shoe in its natural shape with
    a white outline — no square, no circle, no photo card. ---- */
 .orbit-track{height:320vh;position:relative}
@@ -346,7 +346,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;overflow:hidden}
 <div class="orbit-ring" aria-hidden="true"></div><div class="orbit-plates" id="orbitPlates"></div>
 </div>
 <aside class="orbit-card" id="orbitCard" aria-live="polite">
-<p class="oc-tag">Now showing · <span id="orbitIdx">1 / 20</span></p>
+<p class="oc-tag">Now showing · <span id="orbitIdx">1 / 8</span></p>
 <h4 id="orbitName">Industrial Shoes</h4>
 <p id="orbitDesc">Footwear for industrial work.</p>
 <p><b>In store · Call for price</b></p>
@@ -545,29 +545,19 @@ if("IntersectionObserver" in window){
   var qio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$("#quote").classList.add("in"); qio.disconnect()}})},{threshold:.3});
   qio.observe(qt);
 } else { $("#quote").classList.add("in"); }
-/* Trusted grid — 20 sticker cut-outs, no photo cards anywhere.
+/* Trusted grid — 8 sticker cut-outs, one per category, no photo cards anywhere.
    Every ring item is a transparent PNG sticker: the shoe cut cleanly from
    its photo with a white outline, floating on the pale mint ground
    (#D3E7DD, the reference mint). trusted[i] = [photo, category, cut-out
-   basename]. Photo swaps (same category, name/description unchanged):
-   Nurse Shoes nurse_shoe_1 -> nurse_shoe.jpg; Nurse Bellies
-   nurse_bellies_2 -> nurse_bellies.jpg; Work Boots work_boots_1 ->
-   work_boots.jpg; Safety Shoes safety_shoe_2 -> safety_shoe.jpg
-   (clean black/red pair; safety_shoe_3.jpg was the same photo as
-   gallery_4.jpg at a different resolution — duplicate removed);
-   Men mens_footwear_1 -> mens_footwear.jpg; Industrial Shoes
-   industrial_shoes_2 -> industrial_shoes_1.jpg (tight crop, hard hat
-   excluded); Safety Footwear safety_footwear_2 -> safety_footwear_3.jpg
-   (tight crop) and safety_footwear_3 -> safety_footwear.jpg (tight crop);
-   Women women_footwear_3.jpg is a tight crop of the white sandal; Men
-   mens_footwear_3 and In store gallery_7 -> gallery_3.jpg are tight
-   crops of the shoe in the lifestyle photo. Full quality list in
-   README.md. */
+   basename]. Only the CLEAN cut-outs are kept — the rough ones (dirt,
+   splats, leftover background, truncated tops) were removed 2026-11-26
+   on buddy's call: one per category is enough. Nurse Shoes has no clean
+   cut (white shoe on white — faint on mint, fragments) so it is not in
+   the ring; it still appears in Collections and Categories. Full quality
+   list in README.md. */
 var trusted=[
-["industrial_shoes_3.jpg","Industrial Shoes","industrial_shoes_3"],["work_boots_3.jpg","Work Boots","work_boots_3"],["safety_footwear_3.jpg","Safety Footwear","safety_footwear_3"],["safety_shoe_1.jpg","Safety Shoes","safety_shoe_1"],["nurse_shoe.jpg","Nurse Shoes","nurse_shoe"],
-["nurse_bellies.jpg","Nurse Bellies","nurse_bellies"],["women_footwear.jpg","Women","women_footwear"],["mens_footwear.jpg","Men","mens_footwear"],["kids_footwear_1.jpg","Kids Footwear","kids_footwear_1"],["industrial_shoes_1.jpg","Industrial Shoes","industrial_shoes_1"],
-["work_boots.jpg","Work Boots","work_boots"],["safety_footwear.jpg","Safety Footwear","safety_footwear"],["safety_shoe.jpg","Safety Shoes","safety_shoe"],["nurse_bellies_3.jpg","Nurse Bellies","nurse_bellies_3"],["women_footwear_3.jpg","Women","women_footwear_3"],
-["mens_footwear_3.jpg","Men","mens_footwear_3"],["kids_footwear_3.jpg","Kids Footwear","kids_footwear_3"],["gallery_4.jpg","In store","gallery_4"],["gallery_6.jpg","In store","gallery_6"],["gallery_3.jpg","In store","gallery_3"]];
+["industrial_shoes_3.jpg","Industrial Shoes","industrial_shoes_3"],["work_boots_3.jpg","Work Boots","work_boots_3"],["safety_shoe_1.jpg","Safety Footwear","safety_shoe_1"],["safety_shoe.jpg","Safety Shoes","safety_shoe"],
+["nurse_bellies.jpg","Nurse Bellies","nurse_bellies"],["women_footwear.jpg","Women","women_footwear"],["mens_footwear.jpg","Men","mens_footwear"],["kids_footwear_3.jpg","Kids Footwear","kids_footwear_3"]];
 $("#trustedGrid").innerHTML=trusted.map(function(t,i){return '<div class="tcell" data-i="'+i+'"><img src="assets/img/cutout/'+t[2]+'.png" alt="'+t[1]+'" loading="lazy"><span>'+t[1]+'</span></div>'}).join("");
 /* Dish Orbit Carousel — RING rebuild, own vanilla JS (idea only, no GSAP/React).
    Five sticker cut-outs ride a visible elliptical arc at once: centre large,
@@ -576,8 +566,8 @@ $("#trustedGrid").innerHTML=trusted.map(function(t,i){return '<div class="tcell"
    the reference mint) with a soft drop shadow — no rectangles, no squares,
    no photo cards. Scroll progress, arrows, dots, drag, keyboard and
    auto-advance all move one continuous index; items swing around the arc
-   (rAF + easeOutExpo, ~600ms). Endless via mod 20. */
-var orbitDesc={"Industrial Shoes":"Footwear for industrial work.","Work Boots":"Boots for work sites and long days on your feet.","Safety Footwear":"Safety footwear for workplaces that need protection.","Safety Shoes":"Shoes for safety-first workplaces.","Nurse Shoes":"Shoes for long hospital shifts.","Nurse Bellies":"Slip-on bellies for care work.","Women":"Everyday footwear for women.","Men":"Everyday footwear for men.","Kids Footwear":"Footwear for children, for school and play.","In store":"See the range in store."};
+   (rAF + easeOutExpo, ~600ms). Endless via mod 8. */
+var orbitDesc={"Industrial Shoes":"Footwear for industrial work.","Work Boots":"Boots for work sites and long days on your feet.","Safety Footwear":"Safety footwear for workplaces that need protection.","Safety Shoes":"Shoes for safety-first workplaces.","Nurse Shoes":"Shoes for long hospital shifts.","Nurse Bellies":"Slip-on bellies for care work.","Women":"Everyday footwear for women.","Men":"Everyday footwear for men.","Kids Footwear":"Footwear for children, for school and play."};
 (function(){
   var track=$("#orbitTrack"), stage=$("#orbitStage"),
       band=$("#orbitBand"), titleEl=$("#orbitTitle"),
@@ -593,7 +583,7 @@ var orbitDesc={"Industrial Shoes":"Footwear for industrial work.","Work Boots":"
     f.className="orbit-plate";
     platesBox.appendChild(f); plates.push(f);
   }
-  /* Preload the 20 cut-out PNGs so ring swings never flash empty. */
+  /* Preload the 8 cut-out PNGs so ring swings never flash empty. */
   trusted.forEach(function(tr){ if(tr[2]){ var im=new Image(); im.src="assets/img/cutout/"+tr[2]+".png"; } });
   /* Slot table: d = signed distance from centre, -2..2.
      fx = fraction of view width, y = px lift on the arc, r = deg, s = scale, o = opacity, b = brightness. */
