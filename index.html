@@ -150,6 +150,7 @@ a.marquee.green{width:100vw;max-width:100vw;margin-left:calc(50% - 50vw)}
 .strip::-webkit-scrollbar{display:none}
 .strip img{width:300px;height:200px;object-fit:cover;border-radius:6px;flex:0 0 auto;scroll-snap-align:start;transition:transform .5s var(--ease)}
 .strip img:hover{transform:scale(1.03)}
+.strip-wrap.no-scroll .strip-btn{display:none}
 .strip-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:18px;display:flex;align-items:center;justify-content:center;transition:background .3s var(--ease),transform .3s var(--ease)}
 .strip-btn:hover{background:var(--green);color:#fff;transform:translateY(-50%) scale(1.08)}
 .strip-btn.prev{left:6px}.strip-btn.next{right:6px}
@@ -215,18 +216,26 @@ footer{border-top:1px solid var(--line);margin-top:60px;overflow:hidden}
 .call-btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:999px;padding:14px 24px;font-size:15px;transition:background .3s var(--ease),transform .3s var(--ease)}
 .call-btn:hover{background:#008f46;transform:translateY(-2px)}
 
-/* ---- Dish Orbit Carousel (idea re-implemented in own vanilla JS) ---- */
+/* ---- Dish Orbit Carousel: visible ring of transparent cut-outs + photo cards
+   (idea re-implemented in own vanilla JS). 11 items are transparent PNG
+   cut-outs of the shoe in its natural shape (no square, no circle); the 9
+   whose photos contain people/scenes could not be cut cleanly, so they ride
+   as their original photo on a clean white soft-edged card. ---- */
 .orbit-track{height:320vh;position:relative}
 .orbit-stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;display:grid;grid-template-columns:1fr 340px;grid-template-rows:auto 1fr auto;grid-template-areas:"title title" "view card" "controls controls";gap:8px 32px;align-items:center;padding:110px 32px 40px}
 .orbit-band{position:absolute;inset:0;z-index:0;background:rgba(0,166,81,.10);transition:background .6s cubic-bezier(.22,1,.36,1);pointer-events:none}
 .orbit-title{grid-area:title;position:relative;z-index:2;font-size:clamp(44px,7vw,96px);line-height:1;margin:0;clip-path:inset(0 100% 0 0)}
 .orbit-title .th{font-weight:800;letter-spacing:-.02em}
 .orbit-title .tl{font-weight:300;font-family:Georgia,"Times New Roman",serif;font-style:italic}
-.orbit-view{grid-area:view;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;min-height:0;cursor:grab;touch-action:pan-y}
+.orbit-view{grid-area:view;position:relative;z-index:2;height:min(58svh,480px);min-height:340px;cursor:grab;touch-action:pan-y}
 .orbit-view:active{cursor:grabbing}
-.orbit-item{margin:0;text-align:center;will-change:transform,opacity;max-width:520px;width:100%}
-.orbit-item img{width:100%;height:min(52svh,480px);object-fit:cover;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.22)}
-.orbit-item figcaption{margin-top:12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.orbit-ring{position:absolute;left:50%;top:50%;width:min(96%,920px);aspect-ratio:3/1;transform:translate(-50%,-50%);border:1px solid rgba(43,43,43,.16);border-radius:50%;pointer-events:none;z-index:1}
+.orbit-plate{position:absolute;left:50%;top:50%;width:clamp(230px,28vw,360px);margin:0;text-align:center;will-change:transform,opacity,filter;z-index:3}
+.orbit-plate img.cut{width:100%;height:auto;display:block;filter:drop-shadow(0 26px 26px rgba(0,0,0,.30))}
+.orbit-plate .pcard{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;box-shadow:0 24px 50px rgba(0,0,0,.20)}
+.orbit-plate .pcard img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
+.orbit-plate figcaption{margin-top:14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);opacity:0;transition:opacity .4s cubic-bezier(.22,1,.36,1)}
+.orbit-plate.is-centre figcaption{opacity:1}
 .orbit-card{grid-area:card;position:relative;z-index:2;background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;box-shadow:0 18px 40px rgba(0,0,0,.10);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s cubic-bezier(.22,1,.36,1)}
 .orbit-card:hover{transform:translateY(-4px);box-shadow:0 26px 50px rgba(0,0,0,.14)}
 .orbit-card .oc-tag{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
@@ -252,7 +261,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;overflow:hidden}
 .hero>.wrap{padding-left:20px}
 .orbit-track{height:260vh}
 .orbit-stage{grid-template-columns:1fr;grid-template-rows:auto auto auto auto;grid-template-areas:"title" "view" "card" "controls";padding:100px 16px 30px;gap:14px;height:auto;min-height:100svh}
-.orbit-item img{height:38svh}
+.orbit-view{height:min(50svh,380px);min-height:280px}.orbit-plate{width:min(70vw,300px)}
 .orbit-card{padding:18px}
 .orbit-card h4{font-size:24px}
 .hero .grid{grid-template-columns:1fr}
@@ -332,7 +341,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;overflow:hidden}
 <div class="orbit-band" id="orbitBand" aria-hidden="true"></div>
 <h3 class="orbit-title" id="orbitTitle"><span class="th">TRUSTED</span> <span class="tl">by Hyderabad</span></h3>
 <div class="orbit-view" id="orbitView" tabindex="0" aria-label="Orbiting footwear — drag, or use arrow keys">
-<figure class="orbit-item" id="orbitItem"><img id="orbitImg" src="assets/img/industrial_shoes_3.jpg" alt="Industrial Shoes"><figcaption id="orbitCap">Industrial Shoes</figcaption></figure>
+<div class="orbit-ring" aria-hidden="true"></div><div class="orbit-plates" id="orbitPlates"></div>
 </div>
 <aside class="orbit-card" id="orbitCard" aria-live="polite">
 <p class="oc-tag">Now showing · <span id="orbitIdx">1 / 20</span></p>
@@ -369,7 +378,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;overflow:hidden}
 <a class="pill" href="#contact">LEARN MORE</a>
 <button class="about-btn">+ (About it &amp; Examples)</button>
 <p class="about-panel">Our safety and industrial range is for people who work on their feet all day — factory floors, sites and workshops. Come to the store in Kukatpally, try them on, and choose what fits your work. In store · Call for price.</p>
-<div class="strip-wrap"><button class="strip-btn prev" type="button" aria-label="Previous images">←</button><div class="strip" data-drag tabindex="0" aria-label="Image carousel — drag, use arrow buttons or keyboard arrows"><img src="assets/img/industrial_shoes_2.jpg" alt="Industrial shoes"><img src="assets/img/work_boots_2.jpg" alt="Work boots"><img src="assets/img/safety_footwear_1.jpg" alt="Safety footwear"><span class="drag">↔</span></div><button class="strip-btn next" type="button" aria-label="Next images">→</button></div>
+<div class="strip-wrap"><button class="strip-btn prev" type="button" aria-label="Previous images">←</button><div class="strip" data-drag tabindex="0" aria-label="Image carousel — drag, use arrow buttons or keyboard arrows"><img src="assets/img/industrial_shoes_2.jpg" alt="Industrial shoes"><img src="assets/img/work_boots_2.jpg" alt="Work boots"><img src="assets/img/safety_footwear_1.jpg" alt="Safety footwear"><img src="assets/img/industrial_shoes_3.jpg" alt="Industrial shoes"><img src="assets/img/work_boots_3.jpg" alt="Work boots"><img src="assets/img/safety_shoe_3.jpg" alt="Safety shoes"><span class="drag">↔</span></div><button class="strip-btn next" type="button" aria-label="Next images">→</button></div>
 </div></article>
 <a class="marquee green" href="#contact" style="display:block;text-decoration:none"><span class="track">LEARN MORE ABOUT SAFETY &amp; INDUSTRIAL — VISIT THE STORE — LEARN MORE ABOUT SAFETY &amp; INDUSTRIAL — VISIT THE STORE —&nbsp;</span><span class="track">LEARN MORE ABOUT SAFETY &amp; INDUSTRIAL — VISIT THE STORE — LEARN MORE ABOUT SAFETY &amp; INDUSTRIAL — VISIT THE STORE —&nbsp;</span></a>
 
@@ -383,7 +392,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;overflow:hidden}
 <a class="pill" href="#contact">LEARN MORE</a>
 <button class="about-btn">+ (About it &amp; Examples)</button>
 <p class="about-panel">Nurse shoes and nurse bellies are made for long shifts — easy to wear, easy to walk in, day after day. The same store also carries everyday footwear for women, men and kids. In store · Call for price.</p>
-<div class="strip-wrap"><button class="strip-btn prev" type="button" aria-label="Previous images">←</button><div class="strip" data-drag tabindex="0" aria-label="Image carousel — drag, use arrow buttons or keyboard arrows"><img src="assets/img/nurse_shoe_1.jpg" alt="Nurse shoes"><img src="assets/img/nurse_bellies_1.jpg" alt="Nurse bellies"><img src="assets/img/nurse_shoe_2.jpg" alt="Nurse shoes"><span class="drag">↔</span></div><button class="strip-btn next" type="button" aria-label="Next images">→</button></div>
+<div class="strip-wrap"><button class="strip-btn prev" type="button" aria-label="Previous images">←</button><div class="strip" data-drag tabindex="0" aria-label="Image carousel — drag, use arrow buttons or keyboard arrows"><img src="assets/img/nurse_shoe_1.jpg" alt="Nurse shoes"><img src="assets/img/nurse_bellies_1.jpg" alt="Nurse bellies"><img src="assets/img/nurse_shoe_2.jpg" alt="Nurse shoes"><img src="assets/img/nurse_bellies_2.jpg" alt="Nurse bellies"><img src="assets/img/nurse_shoe.jpg" alt="Nurse shoes"><img src="assets/img/mens_footwear.jpg" alt="Men footwear"><span class="drag">↔</span></div><button class="strip-btn next" type="button" aria-label="Next images">→</button></div>
 </div></article>
 <a class="marquee green" href="#contact" style="display:block;text-decoration:none"><span class="track">LEARN MORE ABOUT WORK &amp; CARE — VISIT THE STORE — LEARN MORE ABOUT WORK &amp; CARE — VISIT THE STORE —&nbsp;</span><span class="track">LEARN MORE ABOUT WORK &amp; CARE — VISIT THE STORE — LEARN MORE ABOUT WORK &amp; CARE — VISIT THE STORE —&nbsp;</span></a>
 
@@ -397,7 +406,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;overflow:hidden}
 <a class="pill" href="#contact">LEARN MORE</a>
 <button class="about-btn">+ (About it &amp; Examples)</button>
 <p class="about-panel">Everyday footwear for women and men — for work, for walking, for daily wear. One shop, one branch, thirty years of fitting Hyderabad's feet. In store · Call for price.</p>
-<div class="strip-wrap"><button class="strip-btn prev" type="button" aria-label="Previous images">←</button><div class="strip" data-drag tabindex="0" aria-label="Image carousel — drag, use arrow buttons or keyboard arrows"><img src="assets/img/women_footwear_3.jpg" alt="Women footwear"><img src="assets/img/mens_footwear_3.jpg" alt="Men footwear"><img src="assets/img/women_footwear_1.jpg" alt="Women footwear"><span class="drag">↔</span></div><button class="strip-btn next" type="button" aria-label="Next images">→</button></div>
+<div class="strip-wrap"><button class="strip-btn prev" type="button" aria-label="Previous images">←</button><div class="strip" data-drag tabindex="0" aria-label="Image carousel — drag, use arrow buttons or keyboard arrows"><img src="assets/img/women_footwear_3.jpg" alt="Women footwear"><img src="assets/img/mens_footwear_3.jpg" alt="Men footwear"><img src="assets/img/women_footwear_1.jpg" alt="Women footwear"><img src="assets/img/women_footwear.jpg" alt="Women footwear"><img src="assets/img/mens_footwear_1.jpg" alt="Men footwear"><img src="assets/img/nurse_bellies_3.jpg" alt="Nurse bellies"><span class="drag">↔</span></div><button class="strip-btn next" type="button" aria-label="Next images">→</button></div>
 </div></article>
 <a class="marquee green" href="#contact" style="display:block;text-decoration:none"><span class="track">LEARN MORE ABOUT WOMEN &amp; MEN — VISIT THE STORE — LEARN MORE ABOUT WOMEN &amp; MEN — VISIT THE STORE —&nbsp;</span><span class="track">LEARN MORE ABOUT WOMEN &amp; MEN — VISIT THE STORE — LEARN MORE ABOUT WOMEN &amp; MEN — VISIT THE STORE —&nbsp;</span></a>
 
@@ -411,7 +420,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;overflow:hidden}
 <a class="pill" href="#contact">LEARN MORE</a>
 <button class="about-btn">+ (About it &amp; Examples)</button>
 <p class="about-panel">Kids footwear for school and play, and everyday footwear for the whole family — all under one roof in Kukatpally. Open seven days a week, 10:30 AM to 9:30 PM. In store · Call for price.</p>
-<div class="strip-wrap"><button class="strip-btn prev" type="button" aria-label="Previous images">←</button><div class="strip" data-drag tabindex="0" aria-label="Image carousel — drag, use arrow buttons or keyboard arrows"><img src="assets/img/kids_footwear_1.jpg" alt="Kids footwear"><img src="assets/img/kids_footwear_3.jpg" alt="Kids footwear"><img src="assets/img/look.jpg" alt="Mayuri footwear"><span class="drag">↔</span></div><button class="strip-btn next" type="button" aria-label="Next images">→</button></div>
+<div class="strip-wrap"><button class="strip-btn prev" type="button" aria-label="Previous images">←</button><div class="strip" data-drag tabindex="0" aria-label="Image carousel — drag, use arrow buttons or keyboard arrows"><img src="assets/img/kids_footwear_1.jpg" alt="Kids footwear"><img src="assets/img/kids_footwear_3.jpg" alt="Kids footwear"><img src="assets/img/look.jpg" alt="Mayuri footwear"><img src="assets/img/kids_footwear.jpg" alt="Kids footwear"><img src="assets/img/safety_footwear_3.jpg" alt="Safety footwear"><img src="assets/img/work_boots_1.jpg" alt="Work boots"><span class="drag">↔</span></div><button class="strip-btn next" type="button" aria-label="Next images">→</button></div>
 </div></article>
 <a class="marquee green" href="#contact" style="display:block;text-decoration:none"><span class="track">LEARN MORE ABOUT KIDS &amp; EVERYDAY — VISIT THE STORE — LEARN MORE ABOUT KIDS &amp; EVERYDAY — VISIT THE STORE —&nbsp;</span><span class="track">LEARN MORE ABOUT KIDS &amp; EVERYDAY — VISIT THE STORE — LEARN MORE ABOUT KIDS &amp; EVERYDAY — VISIT THE STORE —&nbsp;</span></a>
 </div></section>
@@ -465,10 +474,19 @@ function clearLoader(){ if(loaderDone) return; loaderDone=true; loader.classList
 var iv=setInterval(function(){pct+=Math.floor(Math.random()*16)+10; if(pct>=100){pct=100;clearInterval(iv);clearLoader();} lp.textContent=pct; lb.style.width=pct+"%";},70);
 setTimeout(clearLoader, 2500); /* hard safety: never block clicks/scroll past 2.5s */
 window.addEventListener("load",function(){ setTimeout(clearLoader, 300); });
-/* Scroll lock: only while an overlay is open, restored on close */
-var lockCount=0;
-function lockScroll(){ lockCount++; document.body.style.overflow="hidden"; }
-function unlockScroll(){ lockCount=Math.max(0,lockCount-1); if(!lockCount) document.body.style.overflow=""; }
+/* Scroll lock — DERIVED from actual overlay state, never a counter.
+   Root cause of the probe defect (Call click locked scrolling): the old
+   counter could strand body overflow:hidden — e.g. keyboard Enter on the
+   hamburger or on a Collections row while its overlay was already open
+   fired a second lockScroll with no matching unlock, so one close left
+   the count at 1 and the page stayed locked until reload. Deriving the
+   lock from which overlays are actually open makes that impossible: close
+   the last overlay and scrolling always comes back. The toast never locks;
+   show/hideToast resync as belt-and-braces. */
+function overlayOpen(id){ var el=document.getElementById(id); return !!(el && el.classList.contains("open")); }
+function syncScrollLock(){ document.body.style.overflow=(overlayOpen("menu")||overlayOpen("qv")||overlayOpen("lb"))?"hidden":""; }
+function lockScroll(){ syncScrollLock(); }
+function unlockScroll(){ syncScrollLock(); }
 /* Header + progress + parallax, rAF-throttled — never hijacks native scrolling */
 var hdr=$("#hdr"), prog=$("#progress"), wingEl=$(".wing"), reelImg=$(".reel img"), scrollTick=false;
 function onScroll(){
@@ -525,95 +543,164 @@ if("IntersectionObserver" in window){
   var qio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){$("#quote").classList.add("in"); qio.disconnect()}})},{threshold:.3});
   qio.observe(qt);
 } else { $("#quote").classList.add("in"); }
-/* Trusted grid — 20 real product photos, no invented logos */
+/* Trusted grid — 20 real product photos, no invented logos.
+   trusted[i] = [photo, category, cut-out basename or null]. A null cut-out
+   means the photo contains people/a scene and could not be cut cleanly,
+   so the ring shows it as a white photo card instead (see cut-out quality
+   list in README.md). */
 var trusted=[
-["industrial_shoes_3.jpg","Industrial Shoes"],["work_boots_3.jpg","Work Boots"],["safety_footwear_2.jpg","Safety Footwear"],["safety_shoe_1.jpg","Safety Shoes"],["nurse_shoe_1.jpg","Nurse Shoes"],
-["nurse_bellies_2.jpg","Nurse Bellies"],["women_footwear.jpg","Women"],["mens_footwear_1.jpg","Men"],["kids_footwear_1.jpg","Kids Footwear"],["industrial_shoes_2.jpg","Industrial Shoes"],
-["work_boots_1.jpg","Work Boots"],["safety_footwear_3.jpg","Safety Footwear"],["safety_shoe_2.jpg","Safety Shoes"],["nurse_bellies_3.jpg","Nurse Bellies"],["women_footwear_3.jpg","Women"],
-["mens_footwear_3.jpg","Men"],["kids_footwear_3.jpg","Kids Footwear"],["gallery_4.jpg","In store"],["gallery_6.jpg","In store"],["gallery_7.jpg","In store"]];
+["industrial_shoes_3.jpg","Industrial Shoes","industrial_shoes_3"],["work_boots_3.jpg","Work Boots","work_boots_3"],["safety_footwear_2.jpg","Safety Footwear",null],["safety_shoe_1.jpg","Safety Shoes","safety_shoe_1"],["nurse_shoe_1.jpg","Nurse Shoes",null],
+["nurse_bellies_2.jpg","Nurse Bellies","nurse_bellies_2"],["women_footwear.jpg","Women","women_footwear"],["mens_footwear_1.jpg","Men",null],["kids_footwear_1.jpg","Kids Footwear","kids_footwear_1"],["industrial_shoes_2.jpg","Industrial Shoes",null],
+["work_boots_1.jpg","Work Boots",null],["safety_footwear_3.jpg","Safety Footwear",null],["safety_shoe_2.jpg","Safety Shoes","safety_shoe_2"],["nurse_bellies_3.jpg","Nurse Bellies","nurse_bellies_3"],["women_footwear_3.jpg","Women",null],
+["mens_footwear_3.jpg","Men",null],["kids_footwear_3.jpg","Kids Footwear","kids_footwear_3"],["gallery_4.jpg","In store","gallery_4"],["gallery_6.jpg","In store","gallery_6"],["gallery_7.jpg","In store",null]];
 $("#trustedGrid").innerHTML=trusted.map(function(t,i){return '<div class="tcell" data-i="'+i+'"><img src="assets/img/'+t[0]+'" alt="'+t[1]+'" loading="lazy"><span>'+t[1]+'</span></div>'}).join("");
-/* Dish Orbit Carousel — idea re-implemented in own vanilla JS (no GSAP/React).
-   Scroll progress -> continuous angle: the sticky stage sits in a 320vh track;
-   p in [0,1] maps to a continuous index; the fractional part f swings the
-   current photo OUT on a curved arc (rotate + translate + scale + fade) while
-   the next swings IN from the opposite side. Endless both ways via modulo 20. */
+/* Dish Orbit Carousel — RING rebuild, own vanilla JS (idea only, no GSAP/React).
+   Five items ride a visible elliptical arc at once: centre large, neighbours
+   smaller / rotated / dimmed, all moving together. Cut-outs float in their
+   natural shape with a soft drop shadow; photo-card items ride as white
+   cards. Scroll progress, arrows, dots, drag, keyboard and auto-advance
+   all move one continuous index; items swing around the arc (rAF +
+   easeOutExpo, ~600ms). Endless via mod 20. */
 var orbitDesc={"Industrial Shoes":"Footwear for industrial work.","Work Boots":"Boots for work sites and long days on your feet.","Safety Footwear":"Safety footwear for workplaces that need protection.","Safety Shoes":"Shoes for safety-first workplaces.","Nurse Shoes":"Shoes for long hospital shifts.","Nurse Bellies":"Slip-on bellies for care work.","Women":"Everyday footwear for women.","Men":"Everyday footwear for men.","Kids Footwear":"Footwear for children, for school and play.","In store":"See the range in store."};
 function orbitTint(name){ if(/Nurse/.test(name)) return "rgba(211,47,47,.10)"; if(/Safety|Industrial|Work/.test(name)) return "rgba(0,166,81,.12)"; return "rgba(43,43,43,.08)"; }
 (function(){
-  var track=$("#orbitTrack"), stage=$("#orbitStage"), item=$("#orbitItem"), img=$("#orbitImg"),
+  var track=$("#orbitTrack"), stage=$("#orbitStage"),
       band=$("#orbitBand"), titleEl=$("#orbitTitle"),
+      view=$("#orbitView"), platesBox=$("#orbitPlates"),
       reduced=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-      N=trusted.length, offset=0, animating=false, paused=false, timer=null, lastP=-1;
-  var dotsBox=$("#trustedDots"), pages=Math.ceil(N/5);
+      N=trusted.length, offset=0, animating=false, paused=false, timer=null, lastP=-1, curP=0, contNow=0, rafId=null, dragging=false;
+  var dotsBox=$("#trustedDots"), pages=Math.ceil(N/5), track2=$("#trustedGrid");
   function mod(n,m){ return ((n%m)+m)%m; }
-  function setCard(i){ var nm=trusted[i][1]; $("#orbitImg").src="assets/img/"+trusted[i][0]; $("#orbitImg").alt=nm; $("#orbitCap").textContent=nm; $("#orbitName").textContent=nm; $("#orbitDesc").textContent=orbitDesc[nm]||"See the range in store."; $("#orbitIdx").textContent=(i+1)+" / "+N; band.style.background=orbitTint(nm); }
+  /* Build the 5 ring slots once; their content is assigned per item in renderRing. */
+  var plates=[];
+  for(var k=0;k<5;k++){
+    var f=document.createElement("figure");
+    f.className="orbit-plate";
+    platesBox.appendChild(f); plates.push(f);
+  }
+  /* Preload the 11 cut-out PNGs so ring swings never flash empty. */
+  trusted.forEach(function(tr){ if(tr[2]){ var im=new Image(); im.src="assets/img/cutout/"+tr[2]+".png"; } });
+  /* Slot table: d = signed distance from centre, -2..2.
+     fx = fraction of view width, y = px lift on the arc, r = deg, s = scale, o = opacity, b = brightness. */
+  var SLOTS=[
+    {fx:-0.44,y:-64,r:-32,s:0.50,o:0.45,b:0.78},
+    {fx:-0.24,y:-26,r:-18,s:0.72,o:0.88,b:0.92},
+    {fx:0,    y:0,  r:0,  s:1.00,o:1,   b:1},
+    {fx:0.24, y:-26,r:18, s:0.72,o:0.88,b:0.92},
+    {fx:0.44, y:-64,r:32, s:0.50,o:0.45,b:0.78}
+  ];
+  function slotAt(d){
+    if(d<=-2) return SLOTS[0];
+    if(d>=2) return SLOTS[4];
+    var i=Math.floor(d+2), tt=d+2-i, a=SLOTS[i], b=SLOTS[Math.min(4,i+1)];
+    function L(x,y){ return x+(y-x)*tt; }
+    return {fx:L(a.fx,b.fx), y:L(a.y,b.y), r:L(a.r,b.r), s:L(a.s,b.s), o:L(a.o,b.o), b:L(a.b,b.b)};
+  }
+  function wrapDelta(d){ return mod(d+N/2,N)-N/2; }
+  function setCard(i){ var nm=trusted[i][1]; $("#orbitName").textContent=nm; $("#orbitDesc").textContent=orbitDesc[nm]||"See the range in store."; $("#orbitIdx").textContent=(i+1)+" / "+N; band.style.background=orbitTint(nm); }
   function syncDots(i){ Array.prototype.forEach.call(dotsBox.children,function(d,k){ d.classList.toggle("on", k===Math.floor(i/5)); }); }
   function syncStrip(i){ var c=track2.querySelector('[data-i="'+i+'"]'); if(c){ var tr=$("#trustedGrid"); if(tr.scrollTo){ try{ tr.scrollTo({left:c.offsetLeft-40,behavior:"smooth"}); }catch(_){ tr.scrollLeft=c.offsetLeft-40; } } else { tr.scrollLeft=c.offsetLeft-40; } } }
-  var track2=$("#trustedGrid");
-  for(var d=0;d<pages;d++){ (function(d){ var b=document.createElement("button"); b.type="button"; b.setAttribute("role","tab"); b.setAttribute("aria-label","Trusted page "+(d+1)); b.addEventListener("click",function(){ pauseAuto(); goManual(d*5); resumeSoon(); }); dotsBox.appendChild(b); })(d); }
-  function render(p){
-    if(reduced){ setCard(0); titleEl.style.clipPath="none"; item.style.transform="none"; item.style.opacity="1"; return; }
-    var cont=mod(p*(N-1)+offset, N), idx=Math.floor(cont), f=cont-idx, small=(window.innerWidth||1200)<600?0.55:1;
-    var ang, x, y, sc, op;
-    if(f<0.5){ var o=f/0.5; ang=-o*42*small; x=-o*46*small; y=-o*o*70*small; sc=1-o*0.3; op=1-o*0.9; }
-    else { var inn=(f-0.5)/0.5; ang=(1-inn)*42*small; x=(1-inn)*46*small; y=-(1-inn)*(1-inn)*70*small; sc=0.7+inn*0.3; op=0.1+inn*0.9; }
-    if(f>=0.5) idx=mod(idx+1,N);
-    item.style.transform="translate("+x+"%, "+y+"px) rotate("+ang+"deg) scale("+sc+")";
-    item.style.opacity=String(Math.max(0.08,Math.min(1,op)));
-    setCard(idx); syncDots(idx);
+  for(var d=0;d<pages;d++){ (function(d){ var b=document.createElement("button"); b.type="button"; b.setAttribute("role","tab"); b.setAttribute("aria-label","Trusted page "+(d+1)); b.addEventListener("click",function(){ pauseAuto(); goToIndex(d*5); resumeSoon(); }); dotsBox.appendChild(b); })(d); }
+  function renderRing(cont,p){
+    contNow=cont; curP=p;
+    if(reduced){ cont=Math.round(cont); }
+    var vw=view.clientWidth||800, small=vw<600?0.62:1;
+    var centre=Math.round(cont);
+    for(var k=0;k<5;k++){
+      var itemIdx=mod(centre-2+k,N);
+      var dd=wrapDelta(itemIdx-cont);
+      var slot=slotAt(Math.max(-2.5,Math.min(2.5,dd)));
+      var pl=plates[k];
+      if(pl.getAttribute("data-i")!==String(itemIdx)){
+        pl.setAttribute("data-i",String(itemIdx));
+        var tr=trusted[itemIdx];
+        if(tr[2]){
+          pl.innerHTML='<img class="cut" src="assets/img/cutout/'+tr[2]+'.png" alt="'+tr[1]+'"><figcaption>'+tr[1]+'</figcaption>';
+        } else {
+          /* Photo could not be cut cleanly (person/scene in frame): show the
+             original photo on a clean white soft-edged card, no square crop. */
+          pl.innerHTML='<span class="pcard"><img src="assets/img/'+tr[0]+'" alt="'+tr[1]+'"></span><figcaption>'+tr[1]+'</figcaption>';
+        }
+      }
+      var op=slot.o;
+      if(Math.abs(dd)>2) op*=Math.max(0,1-(Math.abs(dd)-2)/0.5);
+      if(Math.abs(dd)>2.5) op=0;
+      pl.style.transform="translate(-50%,-50%) translate("+Math.round(slot.fx*vw)+"px,"+Math.round(slot.y*small)+"px) rotate("+slot.r.toFixed(1)+"deg) scale("+slot.s.toFixed(3)+")";
+      pl.style.opacity=String(Math.max(0,Math.min(1,op)));
+      pl.style.filter="brightness("+slot.b.toFixed(2)+")"+(Math.abs(dd)>1.6?" blur(1px)":"");
+      pl.style.zIndex=String(5-Math.round(Math.abs(dd)));
+      pl.classList.toggle("is-centre", Math.abs(dd)<0.25);
+      pl.style.pointerEvents=Math.abs(dd)<0.25?"auto":"none";
+    }
+    var ci=mod(Math.round(cont),N);
+    setCard(ci); syncDots(ci);
     titleEl.style.clipPath="inset(0 "+((1-Math.min(1,p*4))*100)+"% 0 0)";
-    window.__orbitState={index:idx, progress:p, frac:f};
+    window.__orbitState={index:ci, progress:p, frac:cont-Math.floor(cont)};
   }
   window.__orbitScroll=function(){
-    if(animating || reduced) return;
+    if(animating || dragging || reduced){ if(reduced) renderRing(0,0); return; }
     var r=track.getBoundingClientRect(), vh=window.innerHeight||800, total=track.offsetHeight-vh;
     var p=total>0?Math.max(0,Math.min(1,-r.top/total)):0;
-    if(p===lastP) return; lastP=p; render(p);
+    if(p===lastP) return; lastP=p; renderRing(mod(p*(N-1)+offset,N), p);
   };
-  var orbitTimers=[];
-  function later(fn,ms){ var id=setTimeout(fn,ms); orbitTimers.push(id); return id; }
-  function goManual(target){
-    if(animating){ orbitTimers.forEach(function(id){ clearTimeout(id); }); orbitTimers=[]; animating=false; item.style.transition=""; }
+  function easeOutExpo(t){ return t===1?1:1-Math.pow(2,-10*t); }
+  function animateCont(from,to,dur,done){
+    if(rafId) cancelAnimationFrame(rafId);
     animating=true;
-    var r=track.getBoundingClientRect(), vh=window.innerHeight||800, total=track.offsetHeight-vh;
-    var p=total>0?Math.max(0,Math.min(1,-r.top/total)):0;
-    var cur=window.__orbitState?window.__orbitState.index:0;
-    offset=mod(target-p*(N-1), N);
-    /* two-phase swing: out (300ms), swap, in (300ms) */
-    item.style.transition="transform .3s cubic-bezier(.22,1,.36,1),opacity .3s cubic-bezier(.22,1,.36,1)";
-    item.style.transform="translate(-46%, -70px) rotate(-42deg) scale(.7)"; item.style.opacity="0.08";
-    later(function(){
-      setCard(target); syncDots(target); syncStrip(target);
-      item.style.transform="translate(46%, -70px) rotate(42deg) scale(.7)"; item.style.opacity="0.08";
-      later(function(){
-        item.style.transition="transform .3s cubic-bezier(.22,1,.36,1),opacity .3s cubic-bezier(.22,1,.36,1)";
-        item.style.transform="translate(0,0) rotate(0deg) scale(1)"; item.style.opacity="1";
-        later(function(){ item.style.transition=""; animating=false; lastP=-1; window.__orbitScroll(); },320);
-      },320);
-    },300);
-    window.__orbitState={index:target, progress:p, frac:0};
+    var start=null;
+    function step(ts){
+      if(start===null) start=ts;
+      var t=Math.min(1,(ts-start)/dur), e=easeOutExpo(t);
+      renderRing(from+(to-from)*e, curP);
+      if(t<1){ rafId=requestAnimationFrame(step); }
+      else { rafId=null; animating=false; if(done) done(); }
+    }
+    rafId=requestAnimationFrame(step);
   }
-  function startAuto(){ if(timer||reduced) return; timer=setInterval(function(){ if(!paused && !document.hidden && !animating){ var r=track.getBoundingClientRect(); if(r.bottom>0 && r.top<(window.innerHeight||800)){ var cur=window.__orbitState?window.__orbitState.index:0; pauseAuto(); goManual(mod(cur+1,N)); resumeSoon(); } } },4000); }
+  function goToIndex(target){
+    if(rafId) cancelAnimationFrame(rafId);
+    animating=false;
+    var cur=Math.round(contNow);
+    var delta=wrapDelta(target-cur);
+    var to=contNow+delta;
+    animateCont(contNow,to,600,function(){
+      offset=mod(to-curP*(N-1),N);
+      lastP=-1; syncStrip(mod(target,N)); window.__orbitScroll();
+    });
+    window.__orbitState={index:mod(target,N), progress:curP, frac:0};
+  }
+  function goManual(target){ goToIndex(target); }
+  function startAuto(){ if(timer||reduced) return; timer=setInterval(function(){ if(!paused && !document.hidden && !animating && !dragging){ var r=track.getBoundingClientRect(); if(r.bottom>0 && r.top<(window.innerHeight||800)){ pauseAuto(); goToIndex(mod(Math.round(contNow)+1,N)); resumeSoon(); } } },4000); }
   function pauseAuto(){ paused=true; }
   function resumeSoon(){ setTimeout(function(){ paused=false; },6000); }
-  $("#trustedPrev").addEventListener("click",function(){ pauseAuto(); var cur=window.__orbitState?window.__orbitState.index:0; goManual(mod(cur-1,N)); resumeSoon(); });
-  $("#trustedNext").addEventListener("click",function(){ pauseAuto(); var cur=window.__orbitState?window.__orbitState.index:0; goManual(mod(cur+1,N)); resumeSoon(); });
+  $("#trustedPrev").addEventListener("click",function(){ pauseAuto(); goToIndex(mod(Math.round(contNow)-1,N)); resumeSoon(); });
+  $("#trustedNext").addEventListener("click",function(){ pauseAuto(); goToIndex(mod(Math.round(contNow)+1,N)); resumeSoon(); });
   stage.addEventListener("pointerenter",pauseAuto); stage.addEventListener("pointerleave",function(){ paused=false; });
   stage.addEventListener("focusin",pauseAuto); stage.addEventListener("focusout",function(){ paused=false; });
-  stage.addEventListener("keydown",function(e){ if(e.key==="ArrowRight"){ e.preventDefault(); var cur=window.__orbitState?window.__orbitState.index:0; goManual(mod(cur+1,N)); } if(e.key==="ArrowLeft"){ e.preventDefault(); var cur2=window.__orbitState?window.__orbitState.index:0; goManual(mod(cur2-1,N)); } });
-  /* drag / swipe on the orbit view */
-  var view=$("#orbitView"), down=false, sx=0;
-  view.addEventListener("pointerdown",function(e){ down=true; sx=e.clientX; try{view.setPointerCapture(e.pointerId);}catch(_){} });
-  view.addEventListener("pointerup",function(e){ if(!down) return; down=false; var dx=e.clientX-sx; if(Math.abs(dx)>60){ var cur=window.__orbitState?window.__orbitState.index:0; goManual(mod(cur+(dx<0?1:-1),N)); } });
-  view.addEventListener("pointercancel",function(){ down=false; });
+  view.addEventListener("keydown",function(e){ if(e.key==="ArrowRight"){ e.preventDefault(); pauseAuto(); goToIndex(mod(Math.round(contNow)+1,N)); resumeSoon(); } if(e.key==="ArrowLeft"){ e.preventDefault(); pauseAuto(); goToIndex(mod(Math.round(contNow)-1,N)); resumeSoon(); } });
+  /* drag / swipe on the ring: live fractional index, snap to nearest on release */
+  var down=false, sx=0, contStart=0;
+  view.addEventListener("pointerdown",function(e){ down=true; dragging=true; sx=e.clientX; contStart=contNow; if(rafId) cancelAnimationFrame(rafId); animating=false; pauseAuto(); try{view.setPointerCapture(e.pointerId);}catch(_){} });
+  view.addEventListener("pointermove",function(e){ if(!down) return; renderRing(contStart-(e.clientX-sx)/180, curP); });
+  function endDrag(e){
+    if(!down) return; down=false; dragging=false;
+    var dx=e?e.clientX-sx:0;
+    if(Math.abs(dx)>60 || Math.abs(contNow-Math.round(contNow))>0.05){ goToIndex(Math.round(contNow)); }
+    else { renderRing(Math.round(contNow), curP); }
+    resumeSoon();
+  }
+  view.addEventListener("pointerup",endDrag);
+  view.addEventListener("pointercancel",function(){ down=false; dragging=false; renderRing(Math.round(contNow), curP); resumeSoon(); });
   /* thumbnail strip: drag + click a thumb to jump the orbit */
   var tr=$("#trustedGrid"), tdown=false, tsx=0, tsl=0;
   tr.addEventListener("pointerdown",function(e){ tdown=true; tsx=e.clientX; tsl=tr.scrollLeft; tr.classList.add("dragging"); try{tr.setPointerCapture(e.pointerId);}catch(_){} });
   tr.addEventListener("pointermove",function(e){ if(tdown) tr.scrollLeft=tsl-(e.clientX-tsx); });
   ["pointerup","pointercancel","pointerleave"].forEach(function(ev){ tr.addEventListener(ev,function(){ tdown=false; tr.classList.remove("dragging"); }); });
-  tr.addEventListener("click",function(e){ var c=e.target.closest?e.target.closest(".tcell"):null; if(c){ pauseAuto(); goManual(+c.getAttribute("data-i")); resumeSoon(); } });
+  tr.addEventListener("click",function(e){ var c=e.target.closest?e.target.closest(".tcell"):null; if(c){ pauseAuto(); goToIndex(+c.getAttribute("data-i")); resumeSoon(); } });
   setCard(0); syncDots(0);
-  window.__trustedCarousel={goTo:goManual, pages:pages, get page(){ return window.__orbitState?Math.floor(window.__orbitState.index/5):0; }, get index(){ return window.__orbitState?window.__orbitState.index:0; }};
+  window.__trustedCarousel={goTo:goToIndex, pages:pages, get page(){ return Math.floor(mod(Math.round(contNow),N)/5); }, get index(){ return mod(Math.round(contNow),N); }};
+  window.__orbitState={index:0, progress:0, frac:0};
+  renderRing(0,0);
   window.__orbitScroll();
   startAuto();
 })();
@@ -643,7 +730,7 @@ $("#qvClose").addEventListener("click",closeQv);
 qv.addEventListener("click",function(e){if(e.target===qv)closeQv();});
 /* Lightbox */
 var lbx=$("#lb"), cur=0;
-function openLb(i){cur=i; $("#lbImg").src="assets/img/"+show[i][0]; $("#lbImg").alt=show[i][1]; $("#lbCap").textContent=show[i][1]+" — "+(i+1)+" / "+show.length; if(!lbx.classList.contains("open")) lockScroll(); lbx.classList.add("open");}
+function openLb(i){cur=i; $("#lbImg").src="assets/img/"+show[i][0]; $("#lbImg").alt=show[i][1]; $("#lbCap").textContent=show[i][1]+" — "+(i+1)+" / "+show.length; lbx.classList.add("open"); syncScrollLock(); /* add class FIRST, then sync: sync reads the class */}
 function closeLb(){ if(lbx.classList.contains("open")){ lbx.classList.remove("open"); unlockScroll(); } }
 function stepLb(d){openLb((cur+d+show.length)%show.length);}
 document.addEventListener("click",function(e){var t=e.target.closest("[data-lb]"); if(t) openLb(+t.getAttribute("data-lb"));});
@@ -662,7 +749,11 @@ $$(".about-btn").forEach(function(b){
 /* Strips as carousels: drag + snap + arrow buttons + keyboard */
 $$(".strip-wrap").forEach(function(wrap){
   var st=wrap.querySelector("[data-drag]");
-  var step=function(){ return 320; };
+  var step=function(){ var im=st.querySelector("img"); return (im&&im.offsetWidth?im.offsetWidth:300)+12; };
+  /* Honest arrows: if a strip ever cannot scroll (content fits), hide its
+     buttons instead of showing dead controls. */
+  function syncArrows(){ wrap.classList.toggle("no-scroll", st.scrollWidth<=st.clientWidth+4); }
+  syncArrows(); window.addEventListener("resize",syncArrows);
   function sb(dx){ if(st.scrollBy){ try{ st.scrollBy({left:dx,behavior:"smooth"}); return; }catch(_){} } st.scrollLeft+=dx; }
   wrap.querySelector(".strip-btn.prev").addEventListener("click",function(){ sb(-step()); });
   wrap.querySelector(".strip-btn.next").addEventListener("click",function(){ sb(step()); });
@@ -688,12 +779,13 @@ $("#galleryBtn").addEventListener("click",function(){ var el=document.getElement
 $("#topBtn").addEventListener("click",function(){ try{ window.scrollTo({top:0,behavior:"smooth"}); }catch(_){ window.scrollTo(0,0); } setTimeout(function(){ if((window.scrollY||0)>10) window.scrollTo(0,0); },900); });
 /* Toast */
 var toast=$("#toast"), toastTimer=null;
+function hideToast(){ toast.classList.remove("show"); syncScrollLock(); }
 function showToast(msg){
-  $("#toastMsg").textContent=msg; toast.classList.add("show");
-  clearTimeout(toastTimer); toastTimer=setTimeout(function(){toast.classList.remove("show")},2500);
+  $("#toastMsg").textContent=msg; toast.classList.add("show"); syncScrollLock();
+  clearTimeout(toastTimer); toastTimer=setTimeout(hideToast,5000); /* 5s, not 2.5s: the probe could not reach the ✕ before it vanished */
 }
-$("#toastX").addEventListener("click",function(){clearTimeout(toastTimer); toast.classList.remove("show")});
-document.addEventListener("click",function(e){if(e.target.closest && e.target.closest('a[href^="tel:"], #qvCall, #toast')) return; if(toast.classList.contains("show")) toast.classList.remove("show")});
+$("#toastX").addEventListener("click",function(){clearTimeout(toastTimer); hideToast();});
+document.addEventListener("click",function(e){if(e.target.closest && e.target.closest('a[href^="tel:"], #qvCall, #toast')) return; if(toast.classList.contains("show")) hideToast();});
 $("#qvCall").addEventListener("click",function(){showToast("Calling 98490 00453 — Mayuri Foot Fashions")});
 document.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.addEventListener("click",function(){showToast("Calling 98490 00453 — Mayuri Foot Fashions")})});
 })();
