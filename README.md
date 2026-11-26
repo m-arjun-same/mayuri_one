@@ -15,12 +15,15 @@ Photos are Mayuri's own, copied from `~/workspace/mayuri-wonder/assets/img/` (th
 - Type: 3 voices only, system stacks — neutral grotesque sans (Helvetica Neue/Arial), thin cursive script (Snell Roundhand/Segoe Script), Georgia serif italic. Reference font names were unextractable, so these are fallbacks, not claimed matches.
 
 ## Interactive (all plain JS, no console errors expected)
-Loader %, hamburger overlay, smooth scroll, Collections hover preview + click quick-view modal (big photo + Call button), Categories About expand/collapse, draggable media strips with ↔ badge, quote letter-split reveal on scroll, MAYURI slice distortion on scroll, Showcase lightbox with Next/Prev + correct captions, toast on Call (dismisses in 2.5s and on outside click), Back to top.
+Loader % (fast clear, 2.5s hard safety), hamburger overlay, smooth scroll + scroll-progress bar, hero-wing + reel parallax, Collections hover preview + click quick-view modal (big photo + Call button), Categories About expand/collapse, media strips as carousels (drag + snap + arrow buttons + keyboard), quote letter-split reveal on scroll, MAYURI slice distortion on scroll, Showcase lightbox with Next/Prev + correct captions, toast on Call (dismisses in 2.5s, ✕ works, fully hidden when off), Back to top (smooth with auto fallback). Scroll lock only while menu/modal/lightbox is open.
+
+## Trusted-by — Dish Orbit Carousel (idea re-implemented, own code)
+Scroll-driven orbit stage (320vh track, sticky stage): scroll progress maps to a continuous index; the current photo swings out on a curved arc (rotate + translate + scale + fade) while the next swings in from the opposite side, endless both ways (modulo 20). Two-weight title wipes in via clip-path as scroll progresses; the band behind the orbit morphs tint per active item (green / warm red / charcoal, palette only); beside the orbit a store card shows the active category, a real one-line description, "In store · Call for price" + Call button. Same orbit also advances via prev/next arrows, dots, drag/swipe, thumbnail-strip click, keyboard ←/→, and auto-advance every 4s (pauses on hover/focus). Reduced-motion: static carousel, no swing. Mobile: arc shrinks, card stacks below the stage.
 
 ## Honesty rules applied
 - No prices anywhere: cards say "In store · Call for price".
 - No sale/discount/countdown, no fake quotes, reviewer names, client logos, or testimonials.
-- Trusted-by grid is 20 Mayuri product photos with real category names — no invented client logos. Category rows repeat the 9 real categories across the 4 use-case groups (cross-listing, not new categories); no invented features, materials, or specs.
+- Trusted-by is 20 Mayuri product photos with real category names — no invented client logos. Category rows repeat the 9 real categories across the 4 use-case groups (cross-listing, not new categories); no invented features, materials, or specs.
 - No cart/checkout. Ratings kept separate: Google 3.8/5 (242 reviews), Justdial 3.9 (363 ratings).
 - No reference-brand leaks in `index.html` (checked by text sweep).
 
